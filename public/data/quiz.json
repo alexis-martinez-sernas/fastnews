@@ -1,0 +1,1002 @@
+[
+ {
+  "id": 1,
+  "categoria": "Ciencia",
+  "pregunta": "¿Cuál es el volcán más alto de El Salvador?",
+  "opcion_a": "Volcán de Izalco",
+  "opcion_b": "Volcán de Santa Ana (Ilamatepec)",
+  "opcion_c": "Volcán de San Miguel",
+  "opcion_d": "Volcán de San Salvador",
+  "correcta": "b"
+ },
+ {
+  "id": 2,
+  "categoria": "Ciencia",
+  "pregunta": "¿Cómo se le conoce a El Salvador por su actividad volcánica y sísmica?",
+  "opcion_a": "Tierra de Lagos",
+  "opcion_b": "Valle de las Hamacas",
+  "opcion_c": "Tierra de Volcanes",
+  "opcion_d": "País Verde",
+  "correcta": "c"
+ },
+ {
+  "id": 3,
+  "categoria": "Ciencia",
+  "pregunta": "¿Cuál es el lago de origen volcánico más grande de El Salvador?",
+  "opcion_a": "Lago de Ilopango",
+  "opcion_b": "Lago de Coatepeque",
+  "opcion_c": "Laguna de Olomega",
+  "opcion_d": "Lago de Güija",
+  "correcta": "a"
+ },
+ {
+  "id": 4,
+  "categoria": "Ciencia",
+  "pregunta": "¿Qué institución estudia los sismos y volcanes en El Salvador?",
+  "opcion_a": "MARN",
+  "opcion_b": "ANDA",
+  "opcion_c": "MINSAL",
+  "opcion_d": "CEL",
+  "correcta": "a"
+ },
+ {
+  "id": 5,
+  "categoria": "Ciencia",
+  "pregunta": "¿Cuál es el ave nacional de El Salvador?",
+  "opcion_a": "El Quetzal",
+  "opcion_b": "El Torogoz (Talapo)",
+  "opcion_c": "El Colibrí",
+  "opcion_d": "La Guacamaya",
+  "correcta": "b"
+ },
+ {
+  "id": 6,
+  "categoria": "Ciencia",
+  "pregunta": "¿Cuál es la flor nacional de El Salvador?",
+  "opcion_a": "La Rosa",
+  "opcion_b": "El Izote",
+  "opcion_c": "La Orquídea",
+  "opcion_d": "El Girasol",
+  "correcta": "b"
+ },
+ {
+  "id": 7,
+  "categoria": "Ciencia",
+  "pregunta": "¿Cuál es el árbol nacional de El Salvador?",
+  "opcion_a": "El Maquilishuat",
+  "opcion_b": "El Bálsamo",
+  "opcion_c": "El Conacaste",
+  "opcion_d": "El Cedro",
+  "correcta": "b"
+ },
+ {
+  "id": 8,
+  "categoria": "Ciencia",
+  "pregunta": "¿En qué región del planeta se ubica El Salvador, propensa a terremotos?",
+  "opcion_a": "Cinturón de Fuego del Pacífico",
+  "opcion_b": "Cordillera de los Andes",
+  "opcion_c": "Amazonía",
+  "opcion_d": "Sahel",
+  "correcta": "a"
+ },
+ {
+  "id": 9,
+  "categoria": "Ciencia",
+  "pregunta": "¿Cuál es el río más largo de El Salvador?",
+  "opcion_a": "Río Grande de San Miguel",
+  "opcion_b": "Río Lempa",
+  "opcion_c": "Río Paz",
+  "opcion_d": "Río Goascorán",
+  "correcta": "b"
+ },
+ {
+  "id": 10,
+  "categoria": "Ciencia",
+  "pregunta": "¿Qué energía limpia se genera en la zona de Ahuachapán y Berlín?",
+  "opcion_a": "Solar",
+  "opcion_b": "Eólica",
+  "opcion_c": "Geotérmica",
+  "opcion_d": "Nuclear",
+  "correcta": "c"
+ },
+ {
+  "id": 11,
+  "categoria": "Cultura",
+  "pregunta": "¿Cuál es el plato típico más famoso de El Salvador?",
+  "opcion_a": "La pupusa",
+  "opcion_b": "El tamal",
+  "opcion_c": "La baleada",
+  "opcion_d": "El casamiento",
+  "correcta": "a"
+ },
+ {
+  "id": 12,
+  "categoria": "Cultura",
+  "pregunta": "¿Qué día se celebra el Día Nacional de la Pupusa?",
+  "opcion_a": "Primer domingo de noviembre",
+  "opcion_b": "13 de noviembre",
+  "opcion_c": "Segundo domingo de noviembre",
+  "opcion_d": "1 de noviembre",
+  "correcta": "c"
+ },
+ {
+  "id": 13,
+  "categoria": "Cultura",
+  "pregunta": "¿Cómo se llama la moneda tradicional salvadoreña antes del dólar?",
+  "opcion_a": "Peso",
+  "opcion_b": "Colón",
+  "opcion_c": "Quetzal",
+  "opcion_d": "Lempira",
+  "correcta": "b"
+ },
+ {
+  "id": 14,
+  "categoria": "Cultura",
+  "pregunta": "¿Qué escritor salvadoreño es autor de \"Cuentos de Barro\"?",
+  "opcion_a": "Roque Dalton",
+  "opcion_b": "Salarrué",
+  "opcion_c": "Claudia Lars",
+  "opcion_d": "Manlio Argueta",
+  "correcta": "b"
+ },
+ {
+  "id": 15,
+  "categoria": "Cultura",
+  "pregunta": "¿Cuál es una bebida tradicional salvadoreña hecha de maíz?",
+  "opcion_a": "El atol de elote",
+  "opcion_b": "El horchata de Jamaica",
+  "opcion_c": "El café con leche",
+  "opcion_d": "La chicha de uva",
+  "correcta": "a"
+ },
+ {
+  "id": 16,
+  "categoria": "Cultura",
+  "pregunta": "¿Qué festividad religiosa importante se celebra en agosto en San Salvador?",
+  "opcion_a": "Las Bolas de Fuego",
+  "opcion_b": "Las Fiestas Agostinas",
+  "opcion_c": "La Calabiuza",
+  "opcion_d": "El Carnaval",
+  "correcta": "b"
+ },
+ {
+  "id": 17,
+  "categoria": "Cultura",
+  "pregunta": "¿En qué pueblo se realiza la tradición de \"Las Bolas de Fuego\"?",
+  "opcion_a": "Nejapa",
+  "opcion_b": "Suchitoto",
+  "opcion_c": "Panchimalco",
+  "opcion_d": "Izalco",
+  "correcta": "a"
+ },
+ {
+  "id": 18,
+  "categoria": "Cultura",
+  "pregunta": "¿Qué poeta salvadoreño escribió \"Poema de Amor\"?",
+  "opcion_a": "Salarrué",
+  "opcion_b": "Roque Dalton",
+  "opcion_c": "Francisco Gavidia",
+  "opcion_d": "David Escobar Galindo",
+  "correcta": "b"
+ },
+ {
+  "id": 19,
+  "categoria": "Cultura",
+  "pregunta": "¿Cuál es un dulce típico salvadoreño hecho con leche?",
+  "opcion_a": "El dulce de panela",
+  "opcion_b": "Los nuégados",
+  "opcion_c": "El arroz con leche",
+  "opcion_d": "Todas las anteriores",
+  "correcta": "d"
+ },
+ {
+  "id": 20,
+  "categoria": "Cultura",
+  "pregunta": "¿Qué artesanía es famosa del pueblo de La Palma, Chalatenango?",
+  "opcion_a": "Hamacas",
+  "opcion_b": "Artesanías de madera coloridas (estilo Llort)",
+  "opcion_c": "Cerámica negra",
+  "opcion_d": "Tejidos de algodón",
+  "correcta": "b"
+ },
+ {
+  "id": 21,
+  "categoria": "Deportes",
+  "pregunta": "¿Cuál es el deporte más popular en El Salvador?",
+  "opcion_a": "Baloncesto",
+  "opcion_b": "Fútbol",
+  "opcion_c": "Béisbol",
+  "opcion_d": "Voleibol",
+  "correcta": "b"
+ },
+ {
+  "id": 22,
+  "categoria": "Deportes",
+  "pregunta": "¿Cómo se le conoce a la Selección Nacional de Fútbol de El Salvador?",
+  "opcion_a": "La Azul",
+  "opcion_b": "La Selecta",
+  "opcion_c": "Los Cuscatlecos",
+  "opcion_d": "Todas las anteriores",
+  "correcta": "d"
+ },
+ {
+  "id": 23,
+  "categoria": "Deportes",
+  "pregunta": "¿En qué Copas del Mundo ha participado El Salvador?",
+  "opcion_a": "1970 y 1982",
+  "opcion_b": "1990 y 1994",
+  "opcion_c": "2002 y 2006",
+  "opcion_d": "Nunca ha clasificado",
+  "correcta": "a"
+ },
+ {
+  "id": 24,
+  "categoria": "Deportes",
+  "pregunta": "¿En qué estadio juega de local la Selecta en San Salvador?",
+  "opcion_a": "Estadio Las Delicias",
+  "opcion_b": "Estadio Cuscatlán",
+  "opcion_c": "Estadio Jorge Mágico González",
+  "opcion_d": "Estadio Quiteño",
+  "correcta": "b"
+ },
+ {
+  "id": 25,
+  "categoria": "Deportes",
+  "pregunta": "¿Quién fue \"Mágico\" González, leyenda del fútbol salvadoreño?",
+  "opcion_a": "Jorge Alberto González",
+  "opcion_b": "Raúl Díaz Arce",
+  "opcion_c": "Jaime Rodríguez",
+  "opcion_d": "Mauricio Cienfuegos",
+  "correcta": "a"
+ },
+ {
+  "id": 26,
+  "categoria": "Deportes",
+  "pregunta": "¿Qué surfista salvadoreña ha destacado a nivel internacional?",
+  "opcion_a": "Katherine Díaz",
+  "opcion_b": "Marcela Valladares",
+  "opcion_c": "Ana Menéndez",
+  "opcion_d": "Sofía Ramírez",
+  "correcta": "a"
+ },
+ {
+  "id": 27,
+  "categoria": "Deportes",
+  "pregunta": "¿Por qué El Salvador es reconocido en el surf mundial?",
+  "opcion_a": "Sus olas en la costa del Pacífico (El Tunco, El Sunzal)",
+  "opcion_b": "Sus piscinas olímpicas",
+  "opcion_c": "Sus ríos",
+  "opcion_d": "Sus lagos",
+  "correcta": "a"
+ },
+ {
+  "id": 28,
+  "categoria": "Deportes",
+  "pregunta": "¿Qué evento internacional de surf se ha realizado en El Salvador?",
+  "opcion_a": "Mundial ISA Surf",
+  "opcion_b": "Copa América",
+  "opcion_c": "Juegos Olímpicos",
+  "opcion_d": "Mundial de Atletismo",
+  "correcta": "a"
+ },
+ {
+  "id": 29,
+  "categoria": "Deportes",
+  "pregunta": "¿En qué deporte de playa también compite El Salvador?",
+  "opcion_a": "Hockey",
+  "opcion_b": "Vóleibol de playa",
+  "opcion_c": "Esquí",
+  "opcion_d": "Curling",
+  "correcta": "b"
+ },
+ {
+  "id": 30,
+  "categoria": "Deportes",
+  "pregunta": "¿Cómo se llama el clásico del fútbol salvadoreño entre los equipos más populares?",
+  "opcion_a": "Clásico Nacional (Águila vs FAS)",
+  "opcion_b": "El Derbi Capitalino",
+  "opcion_c": "El Súper Clásico",
+  "opcion_d": "El Clásico del Pacífico",
+  "correcta": "a"
+ },
+ {
+  "id": 31,
+  "categoria": "Economía",
+  "pregunta": "¿Qué moneda usa actualmente El Salvador junto al dólar desde 2021?",
+  "opcion_a": "Euro",
+  "opcion_b": "Bitcoin",
+  "opcion_c": "Peso",
+  "opcion_d": "Quetzal",
+  "correcta": "b"
+ },
+ {
+  "id": 32,
+  "categoria": "Economía",
+  "pregunta": "¿En qué año adoptó El Salvador el dólar estadounidense como moneda?",
+  "opcion_a": "2001",
+  "opcion_b": "2005",
+  "opcion_c": "1999",
+  "opcion_d": "2010",
+  "correcta": "a"
+ },
+ {
+  "id": 33,
+  "categoria": "Economía",
+  "pregunta": "¿Cuál es uno de los principales productos de exportación tradicional de El Salvador?",
+  "opcion_a": "El café",
+  "opcion_b": "El petróleo",
+  "opcion_c": "El trigo",
+  "opcion_d": "El oro",
+  "correcta": "a"
+ },
+ {
+  "id": 34,
+  "categoria": "Economía",
+  "pregunta": "¿Qué representan una parte importante de la economía salvadoreña, enviadas por compatriotas?",
+  "opcion_a": "Las remesas",
+  "opcion_b": "Las regalías",
+  "opcion_c": "Los impuestos",
+  "opcion_d": "Las donaciones",
+  "correcta": "a"
+ },
+ {
+  "id": 35,
+  "categoria": "Economía",
+  "pregunta": "¿Cuál es la capital y centro económico de El Salvador?",
+  "opcion_a": "Santa Ana",
+  "opcion_b": "San Miguel",
+  "opcion_c": "San Salvador",
+  "opcion_d": "La Libertad",
+  "correcta": "c"
+ },
+ {
+  "id": 36,
+  "categoria": "Economía",
+  "pregunta": "¿Qué producto agrícola es tradicional en la economía rural salvadoreña?",
+  "opcion_a": "El maíz",
+  "opcion_b": "El arroz",
+  "opcion_c": "La caña de azúcar",
+  "opcion_d": "Todas las anteriores",
+  "correcta": "d"
+ },
+ {
+  "id": 37,
+  "categoria": "Economía",
+  "pregunta": "¿Qué puerto es importante para el comercio en El Salvador?",
+  "opcion_a": "Puerto de Acajutla",
+  "opcion_b": "Puerto de Veracruz",
+  "opcion_c": "Puerto de Colón",
+  "opcion_d": "Puerto Cortés",
+  "correcta": "a"
+ },
+ {
+  "id": 38,
+  "categoria": "Economía",
+  "pregunta": "¿Qué sector ha crecido como fuente de ingresos por las playas y volcanes?",
+  "opcion_a": "El turismo",
+  "opcion_b": "La minería",
+  "opcion_c": "La pesca de altura",
+  "opcion_d": "La ganadería",
+  "correcta": "a"
+ },
+ {
+  "id": 39,
+  "categoria": "Economía",
+  "pregunta": "¿Cómo se llama el aeropuerto internacional principal de El Salvador?",
+  "opcion_a": "Aeropuerto de Ilopango",
+  "opcion_b": "Aeropuerto Internacional de El Salvador (Monseñor Romero)",
+  "opcion_c": "Aeropuerto de Comalapa Norte",
+  "opcion_d": "Aeropuerto de San Miguel",
+  "correcta": "b"
+ },
+ {
+  "id": 40,
+  "categoria": "Economía",
+  "pregunta": "¿Qué institución emite los reportes económicos oficiales del país?",
+  "opcion_a": "Banco Central de Reserva",
+  "opcion_b": "La Bolsa de Nueva York",
+  "opcion_c": "El FMI",
+  "opcion_d": "La ONU",
+  "correcta": "a"
+ },
+ {
+  "id": 41,
+  "categoria": "Educación",
+  "pregunta": "¿Cómo se llama el ministerio encargado de la educación en El Salvador?",
+  "opcion_a": "MINED (Ministerio de Educación)",
+  "opcion_b": "MINSAL",
+  "opcion_c": "MARN",
+  "opcion_d": "MOP",
+  "correcta": "a"
+ },
+ {
+  "id": 42,
+  "categoria": "Educación",
+  "pregunta": "¿Cuál es la universidad pública más antigua de El Salvador?",
+  "opcion_a": "UCA",
+  "opcion_b": "Universidad de El Salvador (UES)",
+  "opcion_c": "UTEC",
+  "opcion_d": "Universidad Don Bosco",
+  "correcta": "b"
+ },
+ {
+  "id": 43,
+  "categoria": "Educación",
+  "pregunta": "¿En qué año se fundó la Universidad de El Salvador?",
+  "opcion_a": "1841",
+  "opcion_b": "1900",
+  "opcion_c": "1950",
+  "opcion_d": "1810",
+  "correcta": "a"
+ },
+ {
+  "id": 44,
+  "categoria": "Educación",
+  "pregunta": "¿Cuántos años dura la educación básica en El Salvador?",
+  "opcion_a": "6 años",
+  "opcion_b": "9 años",
+  "opcion_c": "12 años",
+  "opcion_d": "3 años",
+  "correcta": "b"
+ },
+ {
+  "id": 45,
+  "categoria": "Educación",
+  "pregunta": "¿Cómo se llama el nivel educativo antes de la universidad en El Salvador?",
+  "opcion_a": "Bachillerato",
+  "opcion_b": "Preparatoria",
+  "opcion_c": "Secundaria",
+  "opcion_d": "Liceo",
+  "correcta": "a"
+ },
+ {
+  "id": 46,
+  "categoria": "Educación",
+  "pregunta": "¿Qué prueba evaluaba a los estudiantes de bachillerato (hasta años recientes)?",
+  "opcion_a": "PAES",
+  "opcion_b": "SAT",
+  "opcion_c": "ICFES",
+  "opcion_d": "ENLACE",
+  "correcta": "a"
+ },
+ {
+  "id": 47,
+  "categoria": "Educación",
+  "pregunta": "¿Qué idioma se habla oficialmente en El Salvador?",
+  "opcion_a": "Inglés",
+  "opcion_b": "Español",
+  "opcion_c": "Náhuat",
+  "opcion_d": "Portugués",
+  "correcta": "b"
+ },
+ {
+  "id": 48,
+  "categoria": "Educación",
+  "pregunta": "¿Qué lengua indígena se intenta preservar en El Salvador?",
+  "opcion_a": "El Maya",
+  "opcion_b": "El Náhuat (Pipil)",
+  "opcion_c": "El Quechua",
+  "opcion_d": "El Lenca",
+  "correcta": "b"
+ },
+ {
+  "id": 49,
+  "categoria": "Educación",
+  "pregunta": "¿Qué programa entrega útiles y uniformes gratuitos en escuelas públicas?",
+  "opcion_a": "Paquetes Escolares",
+  "opcion_b": "Beca Universal",
+  "opcion_c": "Plan Lector",
+  "opcion_d": "Escuela Abierta",
+  "correcta": "a"
+ },
+ {
+  "id": 50,
+  "categoria": "Educación",
+  "pregunta": "¿Cuántos departamentos tiene El Salvador, dato básico que se enseña en la escuela?",
+  "opcion_a": "12",
+  "opcion_b": "14",
+  "opcion_c": "16",
+  "opcion_d": "10",
+  "correcta": "b"
+ },
+ {
+  "id": 51,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué género musical tradicional acompaña las fiestas salvadoreñas?",
+  "opcion_a": "La cumbia",
+  "opcion_b": "El tango",
+  "opcion_c": "El flamenco",
+  "opcion_d": "El reggae",
+  "correcta": "a"
+ },
+ {
+  "id": 52,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué instrumento es típico de la música folclórica salvadoreña?",
+  "opcion_a": "La marimba",
+  "opcion_b": "El violín",
+  "opcion_c": "El arpa",
+  "opcion_d": "La gaita",
+  "correcta": "a"
+ },
+ {
+  "id": 53,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Cómo se llama el muñeco gigante tradicional de las fiestas salvadoreñas?",
+  "opcion_a": "El Gigante y la Gigantona",
+  "opcion_b": "El Torito Pinto",
+  "opcion_c": "La Carreta Chillona",
+  "opcion_d": "Ambos a y b",
+  "correcta": "d"
+ },
+ {
+  "id": 54,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué festival de música y cultura es popular entre jóvenes salvadoreños?",
+  "opcion_a": "Festivales en pueblos vivos",
+  "opcion_b": "Coachella",
+  "opcion_c": "Tomorrowland",
+  "opcion_d": "Rock al Parque",
+  "correcta": "a"
+ },
+ {
+  "id": 55,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué leyenda salvadoreña habla de una mujer que asusta a los hombres de noche?",
+  "opcion_a": "La Siguanaba",
+  "opcion_b": "La Llorona",
+  "opcion_c": "La Sayona",
+  "opcion_d": "La Tunda",
+  "correcta": "a"
+ },
+ {
+  "id": 56,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué personaje de leyenda salvadoreña es un niño con sombrero grande?",
+  "opcion_a": "El Cipitío",
+  "opcion_b": "El Duende",
+  "opcion_c": "El Sombrerón",
+  "opcion_d": "El Cadejo",
+  "correcta": "a"
+ },
+ {
+  "id": 57,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué criatura mítica protege (blanco) o asusta (negro) a los viajeros nocturnos?",
+  "opcion_a": "El Cadejo",
+  "opcion_b": "La Carreta",
+  "opcion_c": "El Justo Juez",
+  "opcion_d": "La Descarnada",
+  "correcta": "a"
+ },
+ {
+  "id": 58,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué red social usan mucho los jóvenes salvadoreños para tendencias?",
+  "opcion_a": "TikTok",
+  "opcion_b": "LinkedIn",
+  "opcion_c": "Pinterest",
+  "opcion_d": "Reddit",
+  "correcta": "a"
+ },
+ {
+  "id": 59,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué tipo de música urbana es muy escuchada por la juventud actual?",
+  "opcion_a": "El reguetón",
+  "opcion_b": "La ópera",
+  "opcion_c": "El jazz clásico",
+  "opcion_d": "La zarzuela",
+  "correcta": "a"
+ },
+ {
+  "id": 60,
+  "categoria": "Entretenimiento",
+  "pregunta": "¿Qué pueblo es famoso por su Ruta de las Flores y eventos culturales?",
+  "opcion_a": "Nahuizalco y Juayúa",
+  "opcion_b": "Soyapango",
+  "opcion_c": "Apopa",
+  "opcion_d": "Mejicanos",
+  "correcta": "a"
+ },
+ {
+  "id": 61,
+  "categoria": "Mundo",
+  "pregunta": "¿En qué continente se encuentra El Salvador?",
+  "opcion_a": "América (Centroamérica)",
+  "opcion_b": "Europa",
+  "opcion_c": "Asia",
+  "opcion_d": "África",
+  "correcta": "a"
+ },
+ {
+  "id": 62,
+  "categoria": "Mundo",
+  "pregunta": "¿Con qué países comparte frontera El Salvador?",
+  "opcion_a": "Guatemala y Honduras",
+  "opcion_b": "México y Belice",
+  "opcion_c": "Nicaragua y Costa Rica",
+  "opcion_d": "Panamá y Colombia",
+  "correcta": "a"
+ },
+ {
+  "id": 63,
+  "categoria": "Mundo",
+  "pregunta": "¿Qué océano baña las costas de El Salvador?",
+  "opcion_a": "Atlántico",
+  "opcion_b": "Pacífico",
+  "opcion_c": "Índico",
+  "opcion_d": "Ártico",
+  "correcta": "b"
+ },
+ {
+  "id": 64,
+  "categoria": "Mundo",
+  "pregunta": "¿A qué organización regional centroamericana pertenece El Salvador?",
+  "opcion_a": "SICA",
+  "opcion_b": "Unión Europea",
+  "opcion_c": "ASEAN",
+  "opcion_d": "OTAN",
+  "correcta": "a"
+ },
+ {
+  "id": 65,
+  "categoria": "Mundo",
+  "pregunta": "¿Es El Salvador el país más pequeño de Centroamérica en territorio?",
+  "opcion_a": "Sí",
+  "opcion_b": "No",
+  "opcion_c": "Es el más grande",
+  "opcion_d": "Es del tamaño de México",
+  "correcta": "a"
+ },
+ {
+  "id": 66,
+  "categoria": "Mundo",
+  "pregunta": "¿Cómo se le llama a El Salvador por su tamaño y energía?",
+  "opcion_a": "El Pulgarcito de América",
+  "opcion_b": "El Gigante del Norte",
+  "opcion_c": "La Perla del Caribe",
+  "opcion_d": "El Corazón Verde",
+  "correcta": "a"
+ },
+ {
+  "id": 67,
+  "categoria": "Mundo",
+  "pregunta": "¿Qué huso horario usa El Salvador?",
+  "opcion_a": "GMT-6",
+  "opcion_b": "GMT+1",
+  "opcion_c": "GMT-3",
+  "opcion_d": "GMT 0",
+  "correcta": "a"
+ },
+ {
+  "id": 68,
+  "categoria": "Mundo",
+  "pregunta": "¿A qué organización mundial pertenece El Salvador desde 1945?",
+  "opcion_a": "La ONU",
+  "opcion_b": "La OTAN",
+  "opcion_c": "La Unión Africana",
+  "opcion_d": "El G7",
+  "correcta": "a"
+ },
+ {
+  "id": 69,
+  "categoria": "Mundo",
+  "pregunta": "¿Cuál es la capital de Guatemala, país vecino de El Salvador?",
+  "opcion_a": "Tegucigalpa",
+  "opcion_b": "Ciudad de Guatemala",
+  "opcion_c": "Managua",
+  "opcion_d": "San José",
+  "correcta": "b"
+ },
+ {
+  "id": 70,
+  "categoria": "Mundo",
+  "pregunta": "¿Cuál es la capital de Honduras, país vecino de El Salvador?",
+  "opcion_a": "Tegucigalpa",
+  "opcion_b": "San Pedro Sula",
+  "opcion_c": "Comayagua",
+  "opcion_d": "La Ceiba",
+  "correcta": "a"
+ },
+ {
+  "id": 71,
+  "categoria": "Política",
+  "pregunta": "¿Cuál es la forma de gobierno de El Salvador?",
+  "opcion_a": "República democrática",
+  "opcion_b": "Monarquía",
+  "opcion_c": "Dictadura militar",
+  "opcion_d": "Imperio",
+  "correcta": "a"
+ },
+ {
+  "id": 72,
+  "categoria": "Política",
+  "pregunta": "¿Cada cuántos años se elige al presidente de El Salvador?",
+  "opcion_a": "3 años",
+  "opcion_b": "5 años",
+  "opcion_c": "4 años",
+  "opcion_d": "6 años",
+  "correcta": "b"
+ },
+ {
+  "id": 73,
+  "categoria": "Política",
+  "pregunta": "¿Cómo se llama el órgano que hace las leyes en El Salvador?",
+  "opcion_a": "Asamblea Legislativa",
+  "opcion_b": "El Senado",
+  "opcion_c": "La Cámara de Lores",
+  "opcion_d": "El Congreso de Diputados",
+  "correcta": "a"
+ },
+ {
+  "id": 74,
+  "categoria": "Política",
+  "pregunta": "¿Cuántos órganos del Estado existen en El Salvador?",
+  "opcion_a": "Tres (Ejecutivo, Legislativo, Judicial)",
+  "opcion_b": "Dos",
+  "opcion_c": "Cuatro",
+  "opcion_d": "Uno",
+  "correcta": "a"
+ },
+ {
+  "id": 75,
+  "categoria": "Política",
+  "pregunta": "¿Qué documento es la ley máxima de El Salvador?",
+  "opcion_a": "La Constitución",
+  "opcion_b": "El Código Penal",
+  "opcion_c": "La Biblia",
+  "opcion_d": "El Reglamento",
+  "correcta": "a"
+ },
+ {
+  "id": 76,
+  "categoria": "Política",
+  "pregunta": "¿En qué año se firmaron los Acuerdos de Paz en El Salvador?",
+  "opcion_a": "1992",
+  "opcion_b": "1980",
+  "opcion_c": "2000",
+  "opcion_d": "1975",
+  "correcta": "a"
+ },
+ {
+  "id": 77,
+  "categoria": "Política",
+  "pregunta": "¿Dónde se firmaron los Acuerdos de Paz de El Salvador?",
+  "opcion_a": "Castillo de Chapultepec, México",
+  "opcion_b": "Casa Blanca, EE.UU.",
+  "opcion_c": "Palacio Nacional",
+  "opcion_d": "La ONU en Ginebra",
+  "correcta": "a"
+ },
+ {
+  "id": 78,
+  "categoria": "Política",
+  "pregunta": "¿Cómo se llama el documento de identidad de los salvadoreños?",
+  "opcion_a": "DUI",
+  "opcion_b": "INE",
+  "opcion_c": "Cédula",
+  "opcion_d": "Pasaporte interno",
+  "correcta": "a"
+ },
+ {
+  "id": 79,
+  "categoria": "Política",
+  "pregunta": "¿Qué institución organiza las elecciones en El Salvador?",
+  "opcion_a": "TSE (Tribunal Supremo Electoral)",
+  "opcion_b": "La Asamblea",
+  "opcion_c": "La Corte Suprema",
+  "opcion_d": "El MINED",
+  "correcta": "a"
+ },
+ {
+  "id": 80,
+  "categoria": "Política",
+  "pregunta": "¿Qué color predomina en la bandera de El Salvador?",
+  "opcion_a": "Azul y blanco",
+  "opcion_b": "Rojo y negro",
+  "opcion_c": "Verde y amarillo",
+  "opcion_d": "Naranja",
+  "correcta": "a"
+ },
+ {
+  "id": 81,
+  "categoria": "Salud",
+  "pregunta": "¿Cuántas horas de sueño se recomiendan para un adolescente?",
+  "opcion_a": "4-5 horas",
+  "opcion_b": "8-10 horas",
+  "opcion_c": "2-3 horas",
+  "opcion_d": "12-14 horas",
+  "correcta": "b"
+ },
+ {
+  "id": 82,
+  "categoria": "Salud",
+  "pregunta": "¿Qué ministerio se encarga de la salud pública en El Salvador?",
+  "opcion_a": "MINSAL",
+  "opcion_b": "MINED",
+  "opcion_c": "MARN",
+  "opcion_d": "MOP",
+  "correcta": "a"
+ },
+ {
+  "id": 83,
+  "categoria": "Salud",
+  "pregunta": "¿Qué enfermedad transmitida por zancudos es común en temporada lluviosa?",
+  "opcion_a": "El dengue",
+  "opcion_b": "La gripe común",
+  "opcion_c": "La varicela",
+  "opcion_d": "El sarampión",
+  "correcta": "a"
+ },
+ {
+  "id": 84,
+  "categoria": "Salud",
+  "pregunta": "¿Qué se recomienda eliminar para evitar criaderos de zancudos?",
+  "opcion_a": "Agua estancada",
+  "opcion_b": "Plantas",
+  "opcion_c": "Comida",
+  "opcion_d": "Basura reciclable",
+  "correcta": "a"
+ },
+ {
+  "id": 85,
+  "categoria": "Salud",
+  "pregunta": "¿Qué hábito mejora la salud mental de los jóvenes?",
+  "opcion_a": "Hacer ejercicio y dormir bien",
+  "opcion_b": "Pasar toda la noche despierto",
+  "opcion_c": "Saltarse comidas",
+  "opcion_d": "Aislarse siempre",
+  "correcta": "a"
+ },
+ {
+  "id": 86,
+  "categoria": "Salud",
+  "pregunta": "¿Qué bebida es más saludable para hidratarse?",
+  "opcion_a": "El agua",
+  "opcion_b": "Las gaseosas",
+  "opcion_c": "Las bebidas energéticas",
+  "opcion_d": "El alcohol",
+  "correcta": "a"
+ },
+ {
+  "id": 87,
+  "categoria": "Salud",
+  "pregunta": "¿Cada cuánto se recomienda lavarse las manos para prevenir enfermedades?",
+  "opcion_a": "Frecuentemente, sobre todo antes de comer",
+  "opcion_b": "Una vez al día",
+  "opcion_c": "Una vez por semana",
+  "opcion_d": "Nunca",
+  "correcta": "a"
+ },
+ {
+  "id": 88,
+  "categoria": "Salud",
+  "pregunta": "¿Qué alimento es rico en vitaminas y se cultiva en El Salvador?",
+  "opcion_a": "Las frutas tropicales (mango, jocote)",
+  "opcion_b": "Las golosinas",
+  "opcion_c": "Los frituras",
+  "opcion_d": "Los refrescos",
+  "correcta": "a"
+ },
+ {
+  "id": 89,
+  "categoria": "Salud",
+  "pregunta": "¿Qué institución brinda atención médica a trabajadores en El Salvador?",
+  "opcion_a": "El ISSS",
+  "opcion_b": "El MINED",
+  "opcion_c": "El TSE",
+  "opcion_d": "La ANDA",
+  "correcta": "a"
+ },
+ {
+  "id": 90,
+  "categoria": "Salud",
+  "pregunta": "¿Qué es importante para una buena salud según los expertos?",
+  "opcion_a": "Alimentación balanceada y ejercicio",
+  "opcion_b": "Comer solo dulces",
+  "opcion_c": "No dormir",
+  "opcion_d": "Estar siempre sentado",
+  "correcta": "a"
+ },
+ {
+  "id": 91,
+  "categoria": "Historia",
+  "pregunta": "¿En qué año se independizó El Salvador de España?",
+  "opcion_a": "1821",
+  "opcion_b": "1492",
+  "opcion_c": "1900",
+  "opcion_d": "1950",
+  "correcta": "a"
+ },
+ {
+  "id": 92,
+  "categoria": "Historia",
+  "pregunta": "¿Quién es considerado prócer de la independencia salvadoreña?",
+  "opcion_a": "José Matías Delgado",
+  "opcion_b": "Cristóbal Colón",
+  "opcion_c": "Simón Bolívar",
+  "opcion_d": "Benito Juárez",
+  "correcta": "a"
+ },
+ {
+  "id": 93,
+  "categoria": "Historia",
+  "pregunta": "¿Cómo se llamaba el territorio salvadoreño en la época prehispánica?",
+  "opcion_a": "Cuscatlán",
+  "opcion_b": "Tenochtitlán",
+  "opcion_c": "El Dorado",
+  "opcion_d": "Tikal",
+  "correcta": "a"
+ },
+ {
+  "id": 94,
+  "categoria": "Historia",
+  "pregunta": "¿Qué pueblo indígena habitaba el territorio salvadoreño?",
+  "opcion_a": "Los Pipiles",
+  "opcion_b": "Los Incas",
+  "opcion_c": "Los Mayas únicamente",
+  "opcion_d": "Los Aztecas",
+  "correcta": "a"
+ },
+ {
+  "id": 95,
+  "categoria": "Historia",
+  "pregunta": "¿Qué sitio arqueológico salvadoreño es Patrimonio de la Humanidad?",
+  "opcion_a": "Joya de Cerén",
+  "opcion_b": "Machu Picchu",
+  "opcion_c": "Chichén Itzá",
+  "opcion_d": "Tikal",
+  "correcta": "a"
+ },
+ {
+  "id": 96,
+  "categoria": "Historia",
+  "pregunta": "¿Por qué Joya de Cerén es famosa mundialmente?",
+  "opcion_a": "Es la \"Pompeya de América\" preservada por ceniza volcánica",
+  "opcion_b": "Por sus pirámides altas",
+  "opcion_c": "Por su oro",
+  "opcion_d": "Por sus playas",
+  "correcta": "a"
+ },
+ {
+  "id": 97,
+  "categoria": "Historia",
+  "pregunta": "¿Quién fue Monseñor Óscar Arnulfo Romero?",
+  "opcion_a": "Un arzobispo defensor de los derechos humanos",
+  "opcion_b": "Un futbolista",
+  "opcion_c": "Un presidente",
+  "opcion_d": "Un cantante",
+  "correcta": "a"
+ },
+ {
+  "id": 98,
+  "categoria": "Historia",
+  "pregunta": "¿En qué año fue canonizado (declarado santo) Monseñor Romero?",
+  "opcion_a": "2018",
+  "opcion_b": "2000",
+  "opcion_c": "1990",
+  "opcion_d": "2010",
+  "correcta": "a"
+ },
+ {
+  "id": 99,
+  "categoria": "Historia",
+  "pregunta": "¿Qué se conmemora cada 15 de septiembre en El Salvador?",
+  "opcion_a": "La Independencia de Centroamérica",
+  "opcion_b": "El Día del Trabajo",
+  "opcion_c": "La Navidad",
+  "opcion_d": "El Día de la Madre",
+  "correcta": "a"
+ },
+ {
+  "id": 100,
+  "categoria": "Historia",
+  "pregunta": "¿Qué prócer salvadoreño es llamado \"El Padre de la Patria\"?",
+  "opcion_a": "José Matías Delgado",
+  "opcion_b": "Gerardo Barrios",
+  "opcion_c": "Manuel José Arce",
+  "opcion_d": "Francisco Morazán",
+  "correcta": "a"
+ }
+]

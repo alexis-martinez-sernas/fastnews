@@ -1,0 +1,27 @@
+# Servidor de pagos de Fast News (Cloudflare Workers, plan gratis)
+name = "fast-news-pagos"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+[vars]
+# "sandbox" para probar con dinero de mentira; "live" cuando ya cobres de verdad
+PAYPAL_ENTORNO = "sandbox"
+FIREBASE_PROYECTO = "fast-news-31617"
+# Desde dónde se puede llamar a este servidor (tu app)
+ORIGENES = "https://fast-news-31617.web.app,https://fast-news-31617.firebaseapp.com"
+# Los IDs de los 3 planes de PayPal (los da /admin/crear-planes, PASO 5 de PAGOS.md)
+PLAN_PLUS = ""
+PLAN_PRO = ""
+PLAN_ELITE = ""
+
+# ---- Lemon Squeezy (PAGOS.md): IDs que se ven en el panel de Lemon Squeezy ----
+LEMON_STORE_ID = ""       # Settings → Stores (el número de tu tienda)
+VARIANTE_PLUS = ""        # ID de la variante del producto "Fast News Plus" ($5)
+VARIANTE_PRO = ""         # ID de la variante de "Fast News Pro" ($12)
+VARIANTE_ELITE = ""       # ID de la variante de "Fast News Élite" ($20)
+APP_URL = "https://fast-news-31617.web.app"   # a dónde vuelve el usuario después de pagar
+
+# ---- Gumroad (PAGOS.md): IDs de los 3 productos (los da POST /admin/gumroad) ----
+GUMROAD_PLUS = ""
+GUMROAD_PRO = ""
+GUMROAD_ELITE = ""
