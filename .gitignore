@@ -1,2 +1,20 @@
+# Dependencias
 node_modules/
-uploads/
+
+# NUNCA subir: llaves y contraseñas
+claves-android/
+*.keystore
+*.jks
+*firebase-adminsdk*.json
+service-account*.json
+pagos-worker/.dev.vars
+.env*
+
+# Archivos de compilación y respaldos (pesan mucho y no son código)
+apk/
+respaldo*/
+_tmp*/
+.wrangler/
+.firebase/
+*.log
+Fast-News-Tutorial-*.mp4

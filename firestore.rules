@@ -1,0 +1,376 @@
+rules_version = '2';
+
+// ============================================================
+// FAST NEWS · Reglas de seguridad de Firestore
+// ------------------------------------------------------------
+// Sin servidor, ESTO es lo que protege los datos: Firebase revisa
+// cada lectura y escritura contra estas reglas antes de aceptarla,
+// aunque alguien intente escribir directo desde la consola del
+// navegador. Resumen:
+//  · Solo usuarios con sesión leen contenido.
+//  · Cada quien solo crea/edita/borra lo suyo.
+//  · Los contadores (likes, seguidores) solo se mueven de 1 en 1
+//    y SOLO si en la misma operación existe el like o el seguimiento.
+//  · Las palabras prohibidas se rechazan también aquí.
+//  · Contenido vencido (más de 2 días / 24 h) lo puede borrar
+//    cualquiera con sesión: así se limpia la base sin servidor.
+//  · Solo las cuentas en la colección "admins" moderan.
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------- Funciones de apoyo ----------------
+    function conSesion() { return request.auth != null; }
+    function soy(uid) { return conSesion() && request.auth.uid == uid; }
+    function esAdmin() { return conSesion() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function nuevo() { return request.resource.data; }
+    function viejo() { return resource.data; }
+    function soloCambia(campos) { return nuevo().diff(viejo()).affectedKeys().hasOnly(campos); }
+    function cambiaAlguno(campos) { return nuevo().diff(viejo()).affectedKeys().hasAny(campos); }
+    function miPerfil() { return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data; }
+    function noSuspendido() { return conSesion() && miPerfil().suspendido != true; }
+    function vencido() { return conSesion() && viejo().expira_en < request.time; }
+
+    // ---------------- Suscripciones (Plus, Pro, Élite) ----------------
+    // El plan SOLO lo escribe el servidor de pagos (con su cuenta de servicio,
+    // que no pasa por estas reglas). Aquí solo se lee para dar los beneficios.
+    function nivelPlan(u) {
+      return u.get('plan_hasta', request.time) > request.time
+        ? (u.get('plan', '') == 'elite' ? 3 : (u.get('plan', '') == 'pro' ? 2 : (u.get('plan', '') == 'plus' ? 1 : 0)))
+        : 0;
+    }
+    function miNivel() { return nivelPlan(miPerfil()); }
+    // ===== MODO SIMULADO (sin PayPal) =====
+    // true  = cada quien puede activarse un plan de PRUEBA (30 días, sin cobro).
+    // false = SOLO el servidor de pagos activa planes (pon false al conectar PayPal: PAGOS.md).
+    function pagosSimulados() { return true; }
+    function planSimuladoValido() {
+      return pagosSimulados()
+        && nuevo().get('plan', '') in ['', 'plus', 'pro', 'elite']
+        && nuevo().get('plan_estado', '') in ['simulada', 'cancelada']
+        && nuevo().get('paypal_sub', '') == ''
+        && nuevo().get('plan_hasta', request.time) <= request.time + duration.value(32, 'd');
+    }
+    // La insignia que va dentro de lo que publico debe ser IGUAL a la de mi perfil
+    function firmaPlanValida() {
+      return !('plan' in nuevo()) || nuevo().plan == ''
+        || (nuevo().plan == miPerfil().get('plan', '') && nuevo().get('plan_hasta', null) == miPerfil().get('plan_hasta', null));
+    }
+
+    // Texto permitido: tipo, largo máximo y sin palabras prohibidas
+    function limpio(t, max) {
+      return t is string && t.size() <= max
+        && !t.lower().matches('(?s)((^|.*[^a-z0-9áéíóúüñ])(porno|xxx|nudes|pack caliente|onlyfans|escort sexual|sexo explicito|sexo explícito|verga|pija|tetas|coño|pene erecto|vagina expuesta|follar|orgia|orgía|zoofilia|incesto|violacion infantil|violación infantil|abuso sexual infantil|puta|puto|putas|putos|mierda|pendejo|pendeja|maldito imbecil|maldito imbécil|hijo de perra|marica asqueroso)([^a-z0-9áéíóúüñ].*)?|(^|.*[^a-z0-9áéíóúüñ])(pornograf|desnud|masturb|felacion|felación|prostitut|pedofil).*)');
+    }
+
+    // Lo común a todo contenido nuevo que VENCE (publicación, historia)
+    function contenidoNuevoValido(id) {
+      return contenidoBaseValido(id)
+        && nuevo().expira_en > request.time
+        && nuevo().expira_en < request.time + duration.value(3, 'd');
+    }
+    // Lo común a todo contenido nuevo (también los clips, que son permanentes)
+    function contenidoBaseValido(id) {
+      return noSuspendido()
+        && nuevo().id == int(id)
+        && nuevo().autor_uid == request.auth.uid
+        && nuevo().usuario_id == miPerfil().id
+        && nuevo().usuario == miPerfil().usuario
+        && nuevo().likes_n == 0
+        && (!('comentarios_n' in nuevo()) || nuevo().comentarios_n == 0)
+        && nuevo().creado_en == request.time
+        && firmaPlanValida();
+    }
+
+    // Otra persona cambia likes_n en ±1 y en la MISMA operación crea o borra su like
+    function contadorDeLike(tipo, id) {
+      let likeId = tipo + '_' + id + '_' + request.auth.uid;
+      return conSesion() && soloCambia(['likes_n']) && (
+        (nuevo().likes_n == viejo().likes_n + 1
+          && existsAfter(/databases/$(database)/documents/likes/$(likeId)) && !exists(/databases/$(database)/documents/likes/$(likeId)))
+        || (nuevo().likes_n == viejo().likes_n - 1
+          && !existsAfter(/databases/$(database)/documents/likes/$(likeId)) && exists(/databases/$(database)/documents/likes/$(likeId))));
+    }
+    function contadorDeComentario() {
+      return noSuspendido() && soloCambia(['comentarios_n']) && nuevo().comentarios_n == viejo().comentarios_n + 1;
+    }
+    // El autor puede editar el texto y su firma (nombre/foto), nunca los contadores
+    function edicionDelAutor(camposTexto) {
+      return soy(viejo().autor_uid) && firmaPlanValida()
+        && soloCambia(camposTexto.concat(['categoria', 'etiquetas', 'usuario', 'nombre', 'avatar_url', 'marco', 'privada', 'plan', 'plan_hasta']));
+    }
+
+    // ---------------- Contador de usuarios (ID numérico) ----------------
+    match /meta/contadores {
+      allow read: if conSesion();
+      allow create: if conSesion() && nuevo().keys().hasOnly(['usuarios']) && nuevo().usuarios == 1
+        && getAfter(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.id == 1;
+      allow update: if conSesion() && soloCambia(['usuarios']) && nuevo().usuarios == viejo().usuarios + 1
+        && getAfter(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.id == nuevo().usuarios;
+    }
+
+    // ---------------- Nombres de usuario reservados ----------------
+    // get público: permite entrar con @usuario. list prohibido: nadie puede
+    // descargar la lista completa de correos.
+    match /nombres/{nombre} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if soy(nuevo().uid) && nuevo().keys().hasOnly(['uid', 'email'])
+        && nombre.matches('^[a-z0-9._]{3,30}$')
+        && getAfter(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.usuario == nombre;
+      allow delete: if soy(viejo().uid) || esAdmin();
+    }
+
+    // ---------------- Usuarios ----------------
+    match /usuarios/{uid} {
+      allow read: if conSesion();
+
+      allow create: if soy(uid) && nuevo().uid == uid
+        && !('plan' in nuevo()) && !('plan_hasta' in nuevo())
+        && nuevo().id == getAfter(/databases/$(database)/documents/meta/contadores).data.usuarios
+        && getAfter(/databases/$(database)/documents/nombres/$(nuevo().usuario)).data.uid == uid
+        && nuevo().strikes == 0 && nuevo().suspendido == false
+        && nuevo().seguidores_n == 0 && nuevo().siguiendo_n == 0
+        && nuevo().puntos == 0 && nuevo().publicaciones_total == 0 && nuevo().racha == 0
+        && limpio(nuevo().nombre, 80);
+
+      // El dueño edita su perfil. No puede: cambiar su ID ni su @usuario,
+      // tocar su número de seguidores, bajar sus advertencias, quitarse una
+      // suspensión, ni inflar puntos/racha/publicaciones de golpe.
+      allow update: if soy(uid)
+        && !cambiaAlguno(['id', 'uid', 'usuario', 'creado_en', 'paypal_sub', 'plan_desde'])
+        && (!cambiaAlguno(['plan', 'plan_hasta', 'plan_estado']) || planSimuladoValido())
+        && (!cambiaAlguno(['marco']) || !(nuevo().get('marco', '') in ['aurora', 'rubi', 'esmeralda', 'zafiro', 'holograma', 'cometa', 'mariposas', 'corona', 'planetas', 'notas']) || nivelPlan(viejo()) >= 1)
+        && (!cambiaAlguno(['clip_fijado']) || nuevo().get('clip_fijado', null) == null || nivelPlan(viejo()) >= 2)
+        && (!cambiaAlguno(['seguidores_n'])
+            || (nuevo().seguidores_n == viejo().seguidores_n - 1 && nuevo().seguidores_n >= 0))
+        && nuevo().strikes >= viejo().strikes
+        && (viejo().suspendido != true || nuevo().suspendido == true)
+        && (nuevo().strikes < 3 || nuevo().suspendido == true)
+        && nuevo().puntos >= 0 && nuevo().puntos - viejo().puntos <= 1000
+        && nuevo().publicaciones_total >= viejo().publicaciones_total
+        && nuevo().publicaciones_total - viejo().publicaciones_total <= 1
+        && nuevo().siguiendo_n - viejo().siguiendo_n <= 1 && viejo().siguiendo_n - nuevo().siguiendo_n <= 1
+        && nuevo().racha <= viejo().racha + 1
+        && limpio(nuevo().nombre, 80) && limpio(nuevo().bio, 300)
+        && nuevo().avatar_url.size() < 60000 && nuevo().portada_url.size() < 400000
+        && (!('marco' in nuevo()) || (nuevo().marco is string && nuevo().marco.size() <= 16))
+        // Privacidad y descripción personalizada
+        && (!('privada' in nuevo()) || nuevo().privada is bool)
+        && (!('ocultar_edad' in nuevo()) || nuevo().ocultar_edad is bool)
+        && (!('mensajes_de' in nuevo()) || nuevo().mensajes_de in ['todos', 'conexiones'])
+        && (!('bio_fuente' in nuevo()) || (nuevo().bio_fuente is string && nuevo().bio_fuente.size() <= 16))
+        && (!('bio_color' in nuevo()) || (nuevo().bio_color is string && nuevo().bio_color.size() <= 9));
+
+      // Otra persona solo mueve MI número de seguidores, de 1 en 1,
+      // y solo si de verdad empezó o dejó de seguirme en esa misma operación
+      allow update: if conSesion() && request.auth.uid != uid && soloCambia(['seguidores_n']) && (
+        (nuevo().seguidores_n == viejo().seguidores_n + 1
+          && existsAfter(/databases/$(database)/documents/seguimientos/$(request.auth.uid + '_' + uid))
+          && !exists(/databases/$(database)/documents/seguimientos/$(request.auth.uid + '_' + uid)))
+        || (nuevo().seguidores_n == viejo().seguidores_n - 1
+          && !existsAfter(/databases/$(database)/documents/seguimientos/$(request.auth.uid + '_' + uid))
+          && exists(/databases/$(database)/documents/seguimientos/$(request.auth.uid + '_' + uid))));
+
+      // Cuando alguien a quien sigo elimina su cuenta, baja mi "siguiendo"
+      allow update: if conSesion() && request.auth.uid != uid && soloCambia(['siguiendo_n'])
+        && nuevo().siguiendo_n == viejo().siguiendo_n - 1
+        && exists(/databases/$(database)/documents/seguimientos/$(uid + '_' + request.auth.uid))
+        && !existsAfter(/databases/$(database)/documents/seguimientos/$(uid + '_' + request.auth.uid));
+
+      allow delete: if soy(uid) || esAdmin();
+
+      // Datos privados (correo, categorías vistas, quiz)
+      match /privado/{doc} {
+        allow read, write: if soy(uid);
+      }
+      // Guardados
+      match /guardados/{g} {
+        allow read, write: if soy(uid);
+      }
+      // Notificaciones: las leo y borro yo; cualquiera con sesión puede
+      // dejarme una, pero firmada con su propio uid
+      match /notificaciones/{n} {
+        allow read, delete: if soy(uid);
+        allow update: if soy(uid) && soloCambia(['leida']);
+        allow create: if conSesion() && nuevo().actor_uid == request.auth.uid
+          && nuevo().id == int(n) && nuevo().leida == false
+          && nuevo().texto is string && nuevo().texto.size() <= 200;
+      }
+    }
+
+    // ---------------- Publicaciones ----------------
+    match /publicaciones/{id} {
+      allow read: if conSesion();
+      allow create: if contenidoNuevoValido(id)
+        && limpio(nuevo().titulo, 200) && limpio(nuevo().contenido, 5000)
+        && nuevo().categoria is string && nuevo().categoria.size() <= 40
+        && nuevo().imagen_url is string && nuevo().imagen_url.size() < 950000;
+      allow update: if (edicionDelAutor(['titulo', 'contenido'])
+                        && limpio(nuevo().titulo, 200) && limpio(nuevo().contenido, 5000))
+        || contadorDeLike('post', id) || contadorDeComentario();
+      allow delete: if soy(viejo().autor_uid) || esAdmin() || vencido();
+    }
+
+    // ---------------- Clips (PERMANENTES: no vencen) ----------------
+    match /reels/{id} {
+      allow read: if conSesion();
+      allow create: if contenidoBaseValido(id) && !('expira_en' in nuevo())
+        && limpio(nuevo().descripcion, 200)
+        && nuevo().video_url is string && nuevo().video_url.size() < 950000;
+      allow update: if (edicionDelAutor(['descripcion']) && limpio(nuevo().descripcion, 200))
+        || contadorDeLike('reel', id) || contadorDeComentario()
+        // el autor le quita la fecha de vencimiento a sus clips de antes
+        || (soy(viejo().autor_uid) && soloCambia(['expira_en']) && !('expira_en' in nuevo()));
+      // Solo el autor o un administrador: la limpieza automática ya no los toca
+      allow delete: if soy(viejo().autor_uid) || esAdmin();
+    }
+
+    // ---------------- Historias ----------------
+    match /historias/{id} {
+      allow read: if conSesion();
+      allow create: if contenidoNuevoValido(id) && limpio(nuevo().texto, 160)
+        && (!('publica' in nuevo()) || nuevo().publica is bool)
+        && (!('capa' in nuevo()) || (nuevo().capa is map && limpio(nuevo().capa.texto, 120)))
+        && (!('duracion' in nuevo()) || (nuevo().duracion is int && nuevo().duracion >= 3
+              && (nuevo().duracion <= 30 || (nuevo().duracion <= 60 && miNivel() >= 1))))
+        && (!('musica_inicio' in nuevo()) || (nuevo().musica_inicio is number && nuevo().musica_inicio >= 0 && nuevo().musica_inicio <= 300))
+        && nuevo().expira_en < request.time + duration.value(25, 'h')
+        && nuevo().imagen_url is string && nuevo().imagen_url.size() < 950000;
+      allow update: if edicionDelAutor([]) || contadorDeLike('historia', id);
+      allow delete: if soy(viejo().autor_uid) || esAdmin() || vencido();
+    }
+
+    // ---------------- Vistas de historias (quién vio, estilo Instagram) ----------------
+    // Solo las leen el autor de la historia y quien la vio. Se crean una sola vez,
+    // firmadas por quien mira, apuntando al autor REAL de la historia, y vencen con ella.
+    match /vistas/{vid} {
+      allow read: if conSesion() && (viejo().autor_uid == request.auth.uid
+        || viejo().uid == request.auth.uid || esAdmin());
+      allow create: if conSesion() && nuevo().uid == request.auth.uid
+        && vid == string(nuevo().historia_id) + '_' + request.auth.uid
+        && nuevo().autor_uid != request.auth.uid
+        && nuevo().autor_uid == get(/databases/$(database)/documents/historias/$(string(nuevo().historia_id))).data.autor_uid
+        && nuevo().visto_en == request.time
+        && nuevo().expira_en is timestamp && nuevo().expira_en < request.time + duration.value(25, 'h')
+        && nuevo().usuario == miPerfil().usuario
+        && nuevo().nombre is string && nuevo().nombre.size() <= 80
+        && nuevo().avatar_url is string && nuevo().avatar_url.size() < 20000
+        && nuevo().keys().hasOnly(['historia_id', 'autor_uid', 'uid', 'usuario', 'nombre', 'avatar_url', 'visto_en', 'expira_en']);
+      allow update: if false;
+      allow delete: if conSesion() && (viejo().autor_uid == request.auth.uid || vencido() || esAdmin());
+    }
+
+    // ---------------- Me gusta ----------------
+    match /likes/{likeId} {
+      allow read: if conSesion();
+      allow create: if conSesion() && nuevo().uid == request.auth.uid
+        && likeId == nuevo().tipo + '_' + string(nuevo().item_id) + '_' + request.auth.uid;
+      allow delete: if conSesion() && (viejo().uid == request.auth.uid
+        || viejo().dueno_uid == request.auth.uid || vencido() || esAdmin());
+    }
+
+    // ---------------- Comentarios ----------------
+    match /comentarios/{cid} {
+      allow read: if conSesion();
+      allow create: if noSuspendido() && nuevo().uid == request.auth.uid
+        && nuevo().id == int(cid) && nuevo().usuario_id == miPerfil().id
+        && limpio(nuevo().texto, 300)
+        // sticker opcional: número de img/stickers/N.png
+        && (!('sticker' in nuevo()) || (nuevo().sticker is int && nuevo().sticker >= 1 && nuevo().sticker <= 200))
+        && (nuevo().texto.size() > 0 || 'sticker' in nuevo())
+        && firmaPlanValida();
+      allow delete: if conSesion() && (viejo().uid == request.auth.uid
+        || viejo().dueno_uid == request.auth.uid || vencido() || esAdmin());
+    }
+
+    // ---------------- Seguimientos ----------------
+    match /seguimientos/{sid} {
+      allow read: if conSesion();
+      allow create: if conSesion() && nuevo().seguidor == request.auth.uid
+        && nuevo().seguido != request.auth.uid
+        && sid == request.auth.uid + '_' + nuevo().seguido
+        && !exists(/databases/$(database)/documents/bloqueos/$(nuevo().seguido + '_' + request.auth.uid))
+        && (get(/databases/$(database)/documents/usuarios/$(nuevo().seguido)).data.get('privada', false) != true
+            || get(/databases/$(database)/documents/solicitudes/$(sid)).data.estado == 'aceptada');
+      allow delete: if conSesion() && (viejo().seguidor == request.auth.uid || viejo().seguido == request.auth.uid);
+    }
+
+    // ---------------- Solicitudes para seguir una cuenta privada ----------------
+    // ID = quienPide_aQuien. La persona privada solo puede ACEPTAR (cambiar estado);
+    // quien pidió completa luego su propio seguimiento.
+    match /solicitudes/{sid} {
+      allow get: if conSesion() && request.auth.uid in sid.split('_');
+      allow list: if conSesion() && (viejo().de == request.auth.uid || viejo().a == request.auth.uid);
+      allow create: if conSesion() && nuevo().de == request.auth.uid && nuevo().a != request.auth.uid
+        && sid == request.auth.uid + '_' + nuevo().a && nuevo().estado == 'pendiente'
+        && !exists(/databases/$(database)/documents/bloqueos/$(nuevo().a + '_' + request.auth.uid));
+      allow update: if conSesion() && viejo().a == request.auth.uid
+        && soloCambia(['estado']) && nuevo().estado == 'aceptada';
+      allow delete: if conSesion() && request.auth.uid in sid.split('_');
+    }
+
+    // ---------------- Bloqueos (privados: solo los ve quien bloqueó) ----------------
+    match /bloqueos/{bid} {
+      allow read: if conSesion() && viejo().de == request.auth.uid;
+      allow create: if conSesion() && nuevo().de == request.auth.uid && bid == request.auth.uid + '_' + nuevo().a;
+      allow delete: if conSesion() && bid.matches('^' + request.auth.uid + '_.+$');
+    }
+
+    // ---------------- Relaciones (amistad, pareja, familia) ----------------
+    match /relaciones/{rid} {
+      allow get: if conSesion() && request.auth.uid in rid.split('_');
+      allow list: if conSesion() && request.auth.uid in viejo().participantes;
+      allow create, update: if conSesion() && request.auth.uid in rid.split('_')
+        && (nuevo().de == request.auth.uid || (soloCambia(['estado']) && viejo().para == request.auth.uid));
+      allow delete: if conSesion() && request.auth.uid in rid.split('_');
+    }
+
+    // ---------------- Mensajes directos ----------------
+    // ¿Puedo escribirle a la otra persona de este chat?
+    //  · no me bloqueó, y
+    //  · acepta mensajes de todos, o nos seguimos en algún sentido
+    function otroDelChat(cid) {
+      return cid.split('_')[0] == request.auth.uid ? cid.split('_')[1] : cid.split('_')[0];
+    }
+    function puedoEscribirle(otro) {
+      return !exists(/databases/$(database)/documents/bloqueos/$(otro + '_' + request.auth.uid))
+        && (get(/databases/$(database)/documents/usuarios/$(otro)).data.get('mensajes_de', 'todos') != 'conexiones'
+            || exists(/databases/$(database)/documents/seguimientos/$(request.auth.uid + '_' + otro))
+            || exists(/databases/$(database)/documents/seguimientos/$(otro + '_' + request.auth.uid)));
+    }
+    match /conversaciones/{cid} {
+      allow get: if conSesion() && request.auth.uid in cid.split('_');
+      allow list: if conSesion() && request.auth.uid in viejo().participantes;
+      allow create, update: if conSesion() && request.auth.uid in cid.split('_')
+        && nuevo().participantes == cid.split('_');
+
+      match /mensajes/{mid} {
+        allow read: if conSesion() && request.auth.uid in cid.split('_');
+        allow create: if noSuspendido() && request.auth.uid in cid.split('_')
+          && puedoEscribirle(otroDelChat(cid))
+          && nuevo().de_uid == request.auth.uid && nuevo().id == int(mid)
+          && (nuevo().texto == '' || limpio(nuevo().texto, 1000));
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------------- Denuncias (solo las ve el administrador) ----------------
+    match /reportes/{rid} {
+      allow create: if conSesion() && nuevo().uid == request.auth.uid && nuevo().estado == 'pendiente';
+      allow read, delete: if esAdmin();
+    }
+
+    // ---------------- Configuración pública (versión, novedades) ----------------
+    match /config/{doc} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // ---------------- Administradores (se agregan a mano en la consola) ----------------
+    match /admins/{uid} {
+      allow get: if soy(uid);
+      allow list, write: if false;
+    }
+  }
+}

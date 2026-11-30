@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.web.fast_news_31617.twa",
+      "sha256_cert_fingerprints": [
+        "29:3A:8E:0D:B0:9E:76:B3:A0:9A:FF:14:B4:C5:DE:F8:32:28:12:44:27:DE:91:EC:AE:8F:50:15:47:AE:60:4E"
+      ]
+    }
+  }
+]

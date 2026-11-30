@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · Fast News</title>
+<script src="js/fb/puente.js"></script>
+<script type="module" src="js/fb/index.js"></script>
+<link rel="icon" href="favicon.ico?v=430" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-64.png?v=430">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#070709; --surface:#0E0E12; --card:#141418; --card-2:#1A1A20;
+  --line:#2A2A32; --blue:#8B9AFF; --blue-deep:#5A4FCF;
+  --text:#F5F6FA; --muted:#9296A3; --danger:#FF5C7A;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+h2{margin:0 0 18px;font-size:19px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;color:var(--text);font-size:14px;font-family:inherit;margin-bottom:16px}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--blue-deep),var(--blue));
+  color:#fff;font-weight:700;font-size:14.5px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.error{background:rgba(255,92,122,.1);border:1px solid rgba(255,92,122,.35);color:var(--danger);
+  border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px;display:none}
+.ok{color:#3DDC97;font-size:13px;margin-top:10px;text-align:center;display:none}
+#panel{display:none}
+.salir{display:block;text-align:center;margin-top:16px;color:var(--muted);font-size:12.5px;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="box" id="login">
+  <h2>🔒 Panel de administración</h2>
+  <div class="error" id="loginError"></div>
+  <label>Usuario o correo de administrador</label>
+  <input type="text" id="adminUsuario" placeholder="@usuario o correo" autocomplete="username">
+  <label>Contraseña</label>
+  <input type="password" id="clave" placeholder="••••••••" onkeydown="if(event.key==='Enter')iniciarSesion()">
+  <button onclick="iniciarSesion()" id="btnLogin">Entrar</button>
+</div>
+
+<div class="box" id="panel">
+  <h2>✏️ Versión y novedades</h2>
+  <div class="error" id="panelError"></div>
+  <label>Versión</label>
+  <input id="version" placeholder="3.9">
+  <label>Novedades (una por línea)</label>
+  <textarea id="changelog" placeholder="• Arreglado esto&#10;• Mejorado aquello"></textarea>
+  <button onclick="guardar()" id="btnGuardar">Guardar cambios</button>
+  <div class="ok" id="okMsg">✓ Guardado correctamente</div>
+  <a href="#" class="salir" onclick="cerrarSesion();return false">Cerrar sesión</a>
+</div>
+
+<script>
+const TOKEN_KEY = "fn_admin_token";
+
+function mostrarError(id, msg){ const el = document.getElementById(id); el.textContent = msg; el.style.display = "block"; }
+function ocultarError(id){ document.getElementById(id).style.display = "none"; }
+
+async function iniciarSesion(){
+  ocultarError("loginError");
+  const clave = document.getElementById("clave").value;
+  if(!clave) return mostrarError("loginError", "Escribe tu contraseña");
+  const btn = document.getElementById("btnLogin");
+  btn.disabled = true; btn.textContent = "Entrando…";
+  try{
+    const res = await fetch("/api/admin/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({usuario: document.getElementById("adminUsuario").value.trim(), clave})});
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error || "Error al iniciar sesión");
+    sessionStorage.setItem(TOKEN_KEY, data.token);
+    mostrarPanel();
+  }catch(e){ mostrarError("loginError", e.message); }
+  btn.disabled = false; btn.textContent = "Entrar";
+}
+
+function cerrarSesion(){
+  sessionStorage.removeItem(TOKEN_KEY);
+  try{ window.FNBackend && window.FNBackend.salir(); }catch(e){}
+  document.getElementById("panel").style.display = "none";
+  document.getElementById("login").style.display = "block";
+  document.getElementById("clave").value = "";
+}
+
+async function mostrarPanel(){
+  document.getElementById("login").style.display = "none";
+  document.getElementById("panel").style.display = "block";
+  try{
+    const info = await fetch("/api/app-info").then(r=>r.json());
+    document.getElementById("version").value = info.version || "";
+    document.getElementById("changelog").value = info.changelog || "";
+  }catch(e){}
+}
+
+async function guardar(){
+  ocultarError("panelError");
+  document.getElementById("okMsg").style.display = "none";
+  const version = document.getElementById("version").value.trim();
+  const changelog = document.getElementById("changelog").value;
+  if(!version) return mostrarError("panelError", "Falta el número de versión");
+  const token = sessionStorage.getItem(TOKEN_KEY);
+  if(!token) return cerrarSesion();
+  const btn = document.getElementById("btnGuardar");
+  btn.disabled = true; btn.textContent = "Guardando…";
+  try{
+    const res = await fetch("/api/admin/app-info", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "Authorization":"Bearer "+token},
+      body: JSON.stringify({version, changelog})
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error || "Error al guardar");
+    document.getElementById("okMsg").style.display = "block";
+    setTimeout(()=>{ document.getElementById("okMsg").style.display = "none"; }, 2500);
+  }catch(e){
+    if(String(e.message).toLowerCase().includes("sesión")) { cerrarSesion(); mostrarError("loginError", e.message); }
+    else mostrarError("panelError", e.message);
+  }
+  btn.disabled = false; btn.textContent = "Guardar cambios";
+}
+
+if(sessionStorage.getItem(TOKEN_KEY)) mostrarPanel();
+</script>
+</body>
+</html>

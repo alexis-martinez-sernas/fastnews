@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moderación · Fast News</title>
+<script src="js/fb/puente.js"></script>
+<script type="module" src="js/fb/index.js"></script>
+<link rel="icon" href="favicon.ico?v=430" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-64.png?v=430">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#070709; --surface:#0E0E12; --card:#141418; --card-2:#1A1A20;
+  --line:#2A2A32; --blue:#8B9AFF; --blue-deep:#5A4FCF;
+  --text:#F5F6FA; --muted:#9296A3; --danger:#FF5C7A; --ok:#3DDC97;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:system-ui,sans-serif;padding:20px}
+.wrap{max-width:820px;margin:0 auto}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+#login{max-width:420px;margin:12vh auto}
+h1{font-size:21px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 14px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+input{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;color:var(--text);font-size:14px;margin-bottom:16px}
+button{padding:11px 18px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--blue-deep),var(--blue));
+  color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.6;cursor:wait}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+button.peligro{background:linear-gradient(135deg,#A32D2D,var(--danger))}
+button.full{width:100%}
+.error{background:rgba(255,92,122,.1);border:1px solid rgba(255,92,122,.35);color:var(--danger);
+  border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px;display:none}
+#panel{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{flex:1;padding:11px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+  color:var(--muted);font-weight:700;font-size:13.5px;cursor:pointer;text-align:center}
+.tab.on{background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff;border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:24px;color:var(--blue)}
+.stat small{color:var(--muted);font-size:12px}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.rep-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;
+  background:rgba(139,154,255,.15);color:var(--blue);border:1px solid rgba(139,154,255,.35)}
+.chip.rojo{background:rgba(255,92,122,.12);color:var(--danger);border-color:rgba(255,92,122,.35)}
+.rep-motivo{background:var(--card-2);border-radius:10px;padding:10px 12px;font-size:13px;
+  color:#D9DEEA;margin-bottom:12px;line-height:1.5}
+.rep-cont{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.rep-cont img,.rep-cont video{width:92px;height:92px;object-fit:cover;border-radius:12px;
+  background:#000;flex:none;border:1px solid var(--line)}
+.rep-cont .txt{flex:1;min-width:0}
+.rep-cont .txt b{display:block;font-size:14.5px;margin-bottom:4px}
+.rep-cont .txt p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acciones{display:flex;gap:8px}
+.acciones button{flex:1;font-size:13px;padding:10px}
+.vacio{text-align:center;color:var(--muted);padding:44px 20px;font-size:14px}
+.salir{display:inline-block;margin-top:8px;color:var(--muted);font-size:12.5px;text-decoration:none;cursor:pointer}
+.aviso{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);color:var(--ok);
+  border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px;display:none}
+</style>
+</head>
+<body>
+
+<div class="box" id="login">
+  <h1>🛡️ Moderación</h1>
+  <p class="sub">Panel de administración de Fast News</p>
+  <div class="error" id="loginError"></div>
+  <label>Usuario o correo de administrador</label>
+  <input type="text" id="adminUsuario" placeholder="@usuario o correo" autocomplete="username">
+  <label>Contraseña</label>
+  <input type="password" id="clave" placeholder="••••••••" onkeydown="if(event.key==='Enter')entrar()">
+  <button class="full" onclick="entrar()" id="btnLogin">Entrar</button>
+</div>
+
+<div class="wrap" id="panel">
+  <div class="box">
+    <h1>🛡️ Moderación</h1>
+    <p class="sub">Revisa lo que la gente reporta y decide qué hacer.
+      <a class="salir" onclick="salir()">Cerrar sesión</a></p>
+    <div class="aviso" id="aviso"></div>
+    <div class="error" id="panelError"></div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs">
+      <div class="tab on" id="tabRep" onclick="cargarReportes()">Reportes</div>
+      <div class="tab" id="tabVer" onclick="location.href='admin-descarga.html'">Versión y novedades</div>
+    </div>
+
+    <div id="lista"><div class="vacio">Cargando…</div></div>
+  </div>
+</div>
+
+<script>
+const TOKEN_KEY = "fn_admin_token";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tk = () => sessionStorage.getItem(TOKEN_KEY);
+
+function err(id, m){ const e = $(id); e.textContent = m; e.style.display = "block"; }
+function ok(m){ const a = $("aviso"); a.textContent = "✓ " + m; a.style.display = "block";
+  setTimeout(() => a.style.display = "none", 2600); }
+
+async function entrar(){
+  $("loginError").style.display = "none";
+  const clave = $("clave").value;
+  if(!clave) return err("loginError", "Escribe tu contraseña");
+  const b = $("btnLogin"); b.disabled = true; b.textContent = "Entrando…";
+  try{
+    const r = await fetch("/api/admin/login", {method:"POST",
+      headers:{"Content-Type":"application/json"}, body: JSON.stringify({usuario: document.getElementById("adminUsuario").value.trim(), clave})});
+    const d = await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(d.error || "Error al entrar");
+    sessionStorage.setItem(TOKEN_KEY, d.token);
+    abrirPanel();
+  }catch(e){ err("loginError", e.message); }
+  b.disabled = false; b.textContent = "Entrar";
+}
+function salir(){
+  sessionStorage.removeItem(TOKEN_KEY);
+  try{ window.FNBackend && window.FNBackend.salir(); }catch(e){}
+  $("panel").style.display = "none"; $("login").style.display = "block"; $("clave").value = "";
+}
+async function api(ruta, opciones){
+  const r = await fetch(ruta, {...opciones, headers:{
+    "Content-Type":"application/json", "Authorization":"Bearer "+tk(), ...(opciones?.headers||{})}});
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok){
+    if(String(d.error||"").toLowerCase().includes("sesión")) salir();
+    throw new Error(d.error || "Error");
+  }
+  return d;
+}
+async function abrirPanel(){
+  $("login").style.display = "none"; $("panel").style.display = "block";
+  cargarResumen(); cargarReportes();
+}
+async function cargarResumen(){
+  try{
+    const s = await api("/api/admin/resumen");
+    $("stats").innerHTML = `
+      <div class="stat"><b>${s.usuarios}</b><small>Usuarios</small></div>
+      <div class="stat"><b>${s.nuevos_hoy}</b><small>Nuevos hoy</small></div>
+      <div class="stat"><b>${s.publicaciones}</b><small>Noticias</small></div>
+      <div class="stat"><b>${s.clips}</b><small>Clips</small></div>
+      <div class="stat"><b>${s.historias}</b><small>Historias</small></div>
+      <div class="stat"><b style="color:${s.reportes?'var(--danger)':'var(--ok)'}">${s.reportes}</b><small>Reportes</small></div>`;
+  }catch(e){}
+}
+function esVideo(u){ return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(String(u||"")); }
+async function cargarReportes(){
+  $("lista").innerHTML = `<div class="vacio">Cargando reportes…</div>`;
+  try{
+    const rs = await api("/api/admin/reportes");
+    if(!rs.length){
+      $("lista").innerHTML = `<div class="vacio">🎉 No hay reportes pendientes.<br>
+        <small>Cuando alguien reporte contenido, aparecerá aquí.</small></div>`;
+      return;
+    }
+    $("lista").innerHTML = rs.map(r => {
+      const c = r.contenido;
+      const media = c && c.imagen_url
+        ? (esVideo(c.imagen_url)
+            ? `<video src="${esc(c.imagen_url)}" muted preload="metadata"></video>`
+            : `<img src="${esc(c.imagen_url)}" alt="">`)
+        : "";
+      const fecha = new Date(r.creado_en).toLocaleString("es-SV", {dateStyle:"short", timeStyle:"short"});
+      return `
+      <div class="rep" id="rep${r.id}">
+        <div class="rep-top">
+          <span class="chip rojo">${esc(r.tipo)}</span>
+          <span class="chip">Reportó @${esc(r.reporto || "?")}</span>
+          <span style="color:var(--muted);font-size:12px;margin-left:auto">${fecha}</span>
+        </div>
+        ${r.motivo ? `<div class="rep-motivo">"${esc(r.motivo)}"</div>` : ""}
+        ${c ? `
+          <div class="rep-cont">
+            ${media}
+            <div class="txt">
+              <b>${esc(c.titulo || "(sin título)")}</b>
+              <p>${esc(c.contenido || "")}</p>
+              <p style="color:var(--blue);margin-top:6px">Autor: @${esc(c.autor)}</p>
+            </div>
+          </div>
+          <div class="acciones">
+            <button class="peligro" onclick="moderar(${r.id},'borrar','${esc(r.tipo)}',${r.item_id})">Eliminar contenido</button>
+            <button class="ghost" onclick="moderar(${r.id},'descartar')">Está bien, descartar</button>
+          </div>`
+        : `<p style="color:var(--muted);font-size:13px;margin:0 0 12px">
+             El contenido ya no existe (fue borrado o expiró).</p>
+           <div class="acciones">
+             <button class="ghost" onclick="moderar(${r.id},'descartar')">Quitar este reporte</button>
+           </div>`}
+      </div>`;
+    }).join("");
+  }catch(e){ $("lista").innerHTML = `<div class="vacio">${esc(e.message)}</div>`; }
+}
+async function moderar(reporte_id, accion, tipo, item_id){
+  if(accion === "borrar" && !confirm("¿Eliminar este contenido para siempre? No se puede deshacer.")) return;
+  try{
+    const d = await api("/api/admin/moderar", {method:"POST",
+      body: JSON.stringify({reporte_id, accion, tipo, item_id})});
+    ok(d.mensaje || "Listo");
+    const el = $("rep"+reporte_id);
+    if(el){ el.style.opacity = ".35"; setTimeout(() => { cargarReportes(); cargarResumen(); }, 400); }
+  }catch(e){ err("panelError", e.message); }
+}
+if(tk()) abrirPanel();
+</script>
+</body>
+</html>

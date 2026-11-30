@@ -1,70 +1,109 @@
-# ⚡ Fast News v2
+# ⚡ Fast News
 
-Red social de noticias con inicio de sesión en **PostgreSQL (pgAdmin)**, subida de fotos y videos, likes, comentarios, seguidores, historias con efecto de luz, reels con control de volumen, perfil estilo Instagram/TikTok y quiz. Diseño oscuro moderno (negro / gris / azul) para teléfono y computadora.
+**Tus noticias al instante.** Red social de noticias en español: publica noticias, sube clips e historias, chatea, juega y personaliza tu perfil. Funciona en el navegador y como app de Android.
 
-## Requisitos
-- Node.js (https://nodejs.org)
-- PostgreSQL + pgAdmin
+![Versión](https://img.shields.io/badge/versión-4.33.0-5A4FCF)
+![Firebase](https://img.shields.io/badge/Firebase-plan%20gratuito-FFCA28?logo=firebase&logoColor=black)
+![Android](https://img.shields.io/badge/Android-APK-3DDC84?logo=android&logoColor=white)
 
-## Instalación (5 pasos)
+🌐 **Pruébala:** https://fast-news-31617.web.app · 📲 **App Android:** https://fast-news-31617.web.app/descargar.html
 
-### 1. Crear la base de datos en pgAdmin
-1. Abre pgAdmin → clic derecho en **Databases** → **Create → Database**
-2. Nómbrala: `fastnews`
-3. Clic derecho sobre `fastnews` → **Query Tool**
-4. Abre `database.sql`, pégalo y presiona **▶ Ejecutar**
+## Capturas
 
-> Si ya tenías la versión anterior instalada, vuelve a ejecutar `database.sql`: es seguro y solo agrega las tablas nuevas (`likes`, `comentarios`, `seguidores`).
+<sub>Capturas de la app real (v4.33) con publicaciones de ejemplo.</sub>
 
-### 2. Configurar tu contraseña
-En `server.js` edita con tus datos de pgAdmin:
+| Inicio | Clips | Historias | Perfil |
+|:---:|:---:|:---:|:---:|
+| ![Inicio](docs/capturas/inicio.png) | ![Clips](docs/capturas/clips.png) | ![Historias](docs/capturas/historias.png) | ![Perfil](docs/capturas/perfil.png) |
 
-```js
-const pool = new Pool({
-  host: "localhost",
-  port: 5432,
-  database: "fastnews",
-  user: "postgres",
-  password: "TU_PASSWORD"   // ← tu contraseña de PostgreSQL
-});
+| Chat | Juegos | Ajustes | Marcos animados |
+|:---:|:---:|:---:|:---:|
+| ![Chat](docs/capturas/chat.png) | ![Juegos](docs/capturas/juegos.png) | ![Ajustes](docs/capturas/ajustes.png) | ![Marcos](docs/capturas/marcos.png) |
+
+## Funciones
+
+**Noticias y publicaciones**
+- Feed de noticias por categorías, con búsqueda y "Últimas noticias" en vivo
+- Publicaciones de hasta 5 fotos con editor tipo Instagram: filtros, recorte y stickers
+- Likes, comentarios (también con stickers), guardados y compartir
+- Plantillas listas para publicar noticias y clips
+
+**Clips e historias**
+- Clips en vertical estilo TikTok, con sonido sin reproductor en la barra de notificaciones
+- Historias de 24 horas con fotos, videos, stickers y música
+
+**Social**
+- Perfiles con portada, foto, biografía, seguidores y seguidos
+- Chat privado entre usuarios
+- Notificaciones push, rachas diarias, logros e insignia de verificado
+
+**Personalización**
+- Temas de color y modo de diseño
+- 22 marcos de foto de perfil, 6 de ellos con figuras animadas
+- Ajustes a pantalla completa, estilo Instagram
+
+**Juegos y extras**
+- Minijuegos: Trivia, Memoria, Palabra, Atrapa, Torogoz, ¿Fake o real?, Serpiente y Sopa de letras, con récords y sonidos
+- Quiz de noticias
+- Video tutorial de 30 segundos dentro de la app
+
+**Planes**
+- Plus, Pro y Élite con marcos y funciones exclusivas (pagos en modo de prueba por ahora)
+
+**App de Android**
+- APK propia que avisa cuando hay una versión nueva
+
+## Tecnología
+
+| Parte | Herramienta |
+|---|---|
+| Página y lógica | HTML, CSS y JavaScript puro (sin frameworks) |
+| Hosting | Firebase Hosting |
+| Base de datos | Cloud Firestore con reglas de seguridad |
+| Cuentas | Firebase Authentication |
+| Fotos y videos | Cloudinary |
+| App Android | Trusted Web Activity generada con PWABuilder |
+
+Todo funciona dentro del **plan gratuito (Spark)** de Firebase, sin servidor propio: el "backend" corre en el navegador (`public/js/fb/`) y Firestore protege los datos con `firestore.rules`.
+
+## Instalación
+
+Requisitos: [Node.js](https://nodejs.org) 20 o superior y una cuenta de Firebase.
+
+```powershell
+npm install -g firebase-tools
+firebase login
+git clone https://github.com/alexis-martinez-sernas/fastnews.git
+cd fastnews
 ```
 
-### 3. Instalar dependencias
-```bash
-npm install
+1. En `public/js/fb/config.js` pon los datos de tu proyecto de Firebase y de Cloudinary.
+2. En `.firebaserc` cambia el ID del proyecto por el tuyo.
+3. Prueba en tu computadora:
+   ```powershell
+   npm start
+   ```
+   y abre http://localhost:3000
+4. Publica la página y las reglas:
+   ```powershell
+   firebase deploy --only hosting,firestore
+   ```
+
+## Estructura
+
+```
+public/
+  index.html        App completa (interfaz y lógica)
+  juegos.js         Minijuegos
+  js/fb/            "Backend" en el navegador (Firestore + Auth)
+  img/stickers/     Stickers sin fondo
+  video/            Video tutorial
+pagos-worker/       Servidor de pagos opcional (Cloudflare Workers, ver PAGOS.md)
+firestore.rules     Reglas de seguridad de la base de datos
+firebase.json       Configuración de Hosting
+FIREBASE.md         Guía paso a paso para publicarla en Firebase
 ```
 
-### 4. Iniciar el servidor
-```bash
-npm start
-```
+## Autor
 
-### 5. Abrir la app
-**http://localhost:3000** (desde el celular en la misma red WiFi: `http://IP-de-tu-PC:3000`).
-
-## Tu logo
-Coloca tu imagen como `public/logo.png` y aparecerá automáticamente en el login y las barras. Mientras no exista se muestra el ⚡ como marcador.
-
-## Novedades
-- **Subir fotos a publicaciones**: casilla para arrastrar o seleccionar JPG / PNG / WEBP con vista previa, se guardan en la carpeta `uploads/` del servidor
-- **Subir videos a reels**: MP4 / WEBM hasta 80 MB (o pegar un enlace de YouTube), con reproducción estilo TikTok: tocas para reproducir/pausar y tiene **control de volumen** propio (botón de silencio + barra deslizante)
-- **Historias con foto subida** y visor con **efecto de luz**: barrido luminoso diagonal y pulso de contraste/brillo sobre la imagen
-- **Reacciones**: likes con corazón animado en publicaciones, reels e historias, y **comentarios** en publicaciones y reels (burbujas estilo Messenger)
-- **Perfil estilo Instagram/TikTok**: foto con anillo, contadores de **Publicaciones · Seguidores · Siguiendo · Reels**, biografía, cuadrícula 3×3 de publicaciones, y al tocar el nombre o foto de cualquier persona en el feed/reels se abre su perfil con botón **Seguir / Siguiendo**
-- Todo responsive: funciona igual en computadora (barra lateral) y en teléfono (barra inferior)
-
-## Verificar los datos en pgAdmin
-```sql
-SELECT * FROM usuarios;
-SELECT * FROM publicaciones;
-SELECT * FROM likes;
-SELECT * FROM comentarios;
-SELECT * FROM seguidores;
-```
-
-## Novedades de la v3
-- **100 plantillas de publicaciones FN** (10 por categoría, estilo comunicado de noticias) y **40 plantillas de reels**: tocas el botón "📋 Usar plantilla", eliges una y **se abre tu galería al instante** para agregar la foto o el video y publicar — funciona igual en celular y computadora
-- **QR de descarga**: botón "Compartir app" (barra lateral en PC, ícono QR arriba a la derecha en el celular). Muestra un código QR con la dirección de tu app en la red WiFi, botón "📲 Enviar enlace" (lo comparte por WhatsApp, etc.) y "Copiar enlace"
-- **App instalable con ícono FN**: al abrir el enlace en un celular, menú del navegador → "Añadir a pantalla de inicio" y la app queda instalada con el ícono azul **FN** (archivos `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`)
-
-> Nota: el QR funciona para dispositivos conectados a tu misma red WiFi. Para que cualquier persona la descargue desde internet, necesitarías subir la app a un hosting (Render, Railway, etc.).
+Hecho por **Alexis Uziel Martínez Sernas** · El Salvador 🇸🇻
